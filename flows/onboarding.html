@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uber – Onboarding</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Page-specific polish for sleeker onboarding */
+    body { background: #0a0a0a; }
+    
+
+    .shell { min-height: calc(100vh - 64px); display: grid; place-items: center; padding: 32px 16px; }
+    .phone { width: 380px; max-width: 92vw; background: #111; border: 1px solid #1f1f1f; border-radius: 28px; padding: 18px; box-shadow: 0 18px 60px rgba(0,0,0,0.5); }
+    .phone .screen { background: #fff; border-radius: 22px; overflow: hidden; min-height: 600px; display: grid; grid-template-rows: auto 1fr auto; }
+
+    .progress { display: flex; gap: 6px; justify-content: center; padding: 12px; background: #fafafa; border-bottom: 1px solid #eee; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: #e5e5e5; transition: transform .25s ease, background .25s ease; }
+    .dot.active { background: #111; transform: scale(1.2); }
+
+    .stage { position: relative; overflow: hidden; }
+    .view { height: 100%; padding: 20px; display: grid; gap: 14px; align-content: start; opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease; }
+    .view.active { opacity: 1; transform: translateY(0); }
+
+    .hero-title { font-size: 22px; margin: 0; }
+    .muted { color: #555; }
+
+    .field { width: 100%; border: 1px solid #e5e5e5; border-radius: 12px; padding: 10px 12px; }
+
+    .actions { display: flex; justify-content: space-between; padding: 12px; background: #fafafa; border-top: 1px solid #eee; }
+    .btn { background: #f5f5f5; border: 1px solid #e5e5e5; color: #111; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+    .btn.primary { background: #111; border-color: #111; color: #fff; }
+    .btn.ghost { background: transparent; }
+
+    .map { background: linear-gradient(135deg,#f5f5f5 0%,#eaeaea 100%); border: 1px solid #e5e5e5; border-radius: 12px; height: 180px; display: grid; place-items: center; color: #777; font-size: 14px; }
+
+    .row { display: flex; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="brand" href="../index.html">
+        <div class="mark">U</div>
+        <span>Uber</span>
+      </a>
+      <nav role="navigation" aria-label="Primary" class="root-nav">
+        <a href="ride-options.html">Ride Options</a>
+        <a href="subscription.html">Uber One</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="browser-onboarding.html">Web Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" style="padding:10px 0 0;display:flex;justify-content:flex-end;gap:8px;">
+    <a href="onboarding.html?mode=accessible" class="btn small">Accessible version</a>
+    <a href="onboarding.html?mode=inaccessible" class="btn small">Inaccessible version</a>
+  </div>
+
+  
+
+  <main class="shell">
+    <div class="phone" role="application" aria-label="Onboarding">
+      <div class="screen">
+        <nav class="progress" aria-label="Onboarding progress">
+          <ol id="progress" role="list"></ol>
+        </nav>
+
+        <div class="stage">
+          <article class="view card transition hover:ring-1 hover:ring-gray-300" data-step="-1" style="margin:12px;">
+            <h3>User Story</h3>
+            <p>As a new user, I want to install the app, create my account, learn the basics, and request my first ride.</p>
+            <ul class="text-sm">
+              <li>1) Click Open App Store to install.</li>
+              <li>2) Sign up or login.</li>
+              <li>3) Browse the intro slides.</li>
+              <li>4) Enter pickup and destination, then request a ride.</li>
+            </ul>
+            <p class="hint">Acceptance: Progress is announced each step; errors and confirmations are presented inline.</p>
+          </article>
+          <!-- Step 1: Download -->
+          <section class="view active" data-step="0">
+            <h2 class="hero-title">Download Uber</h2>
+            <p class="muted">Open the App Store and install Uber to get started.</p>
+            <div class="a11y-note accessible collapsible" id="a11y-notes" aria-labelledby="a11y-notes-title">
+              <div class="bar"></div>
+              <div>
+                <div class="note-head">
+                  <h3 id="a11y-notes-title">Accessibility Notes</h3>
+                  <button class="toggle" type="button" aria-controls="a11y-notes-body" aria-expanded="true">Hide</button>
+                </div>
+                <div class="note-body">
+                  <div id="a11y-notes-body" class="text-sm"></div>
+                </div>
+              </div>
+            </div>
+            <button class="btn primary" data-action="ob.install">Open App Store</button>
+          </section>
+
+          <!-- Step 2: Auth -->
+          <section class="view" data-step="1">
+            <h2 class="hero-title">Sign up or login</h2>
+            <p class="muted">Create your account or continue to login.</p>
+            <div class="relative">
+              <input type="email" id="email" class="field peer placeholder-transparent w-full py-2" placeholder="Email" />
+              <label for="email" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Email</label>
+            </div>
+            <div class="relative">
+              <input type="password" id="pass" class="field peer placeholder-transparent w-full py-2" placeholder="Password" />
+              <label for="pass" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Password</label>
+            </div>
+            <div class="row">
+              <button class="btn" data-action="ob.signup">Sign up</button>
+              <button class="btn" data-action="ob.login">Login</button>
+            </div>
+          </section>
+
+          <!-- Step 3: Intro carousel -->
+          <section class="view" data-step="2">
+            <h2 class="hero-title">How rides work</h2>
+            <p class="muted">Swipe through to learn the basics.</p>
+            <div class="carousel" id="carousel" style="background:#f8fafc;border:1px dashed #e5e5e5;border-radius:10px;padding:14px;min-height:72px;display:grid;">
+              <div class="slide active">Set pickup and destination to see options.</div>
+              <div class="slide">Track your driver’s ETA live on the map.</div>
+              <div class="slide">Pay seamlessly and rate your trip.</div>
+            </div>
+            <div class="row">
+              <button class="btn" data-action="ob.prevSlide">Prev</button>
+              <button class="btn" data-action="ob.nextSlide">Next</button>
+            </div>
+          </section>
+
+          <!-- Step 4: First request -->
+          <section class="view" data-step="3">
+            <h2 class="hero-title">Request your first ride</h2>
+            <div class="map">Map preview</div>
+            <div class="relative">
+              <input class="field peer placeholder-transparent w-full py-2" id="pickup" placeholder="Pickup" />
+              <label for="pickup" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Pickup (e.g., Syntagma)</label>
+            </div>
+            <div class="relative">
+              <input class="field peer placeholder-transparent w-full py-2" id="drop" placeholder="Destination" />
+              <label for="drop" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Destination (e.g., Acropolis)</label>
+            </div>
+            <button class="btn primary" data-action="ob.request">Request ride</button>
+            <ul id="out" class="list"></ul>
+          </section>
+        </div>
+
+        <div class="actions">
+          <button class="btn ghost" data-action="ob.prev">Back</button>
+          <button class="btn primary" data-action="ob.next">Continue</button>
+        </div>
+        <div id="ob-status" aria-live="polite" class="hint" style="padding:8px 12px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

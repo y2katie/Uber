@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <header class="app-header">
+      <div class="container">
+        <a class="brand" href="index.html">
+          <div class="mark">U</div>
+          <span>Uber</span>
+        </a>
+        <nav role="navigation" aria-label="Primary" class="root-nav">
+          <a href="flows/ride-options.html">Ride Options</a>
+          <a href="flows/subscription.html">Uber One</a>
+          <a href="flows/notifications.html">Notifications</a>
+          <a href="flows/browser-onboarding.html">Web Onboarding</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" style="background:#fff;">
+        <div class="container" style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;">
+          <div>
+            <h1 style="font-size:44px;line-height:1.1;margin:0 0 10px;">Go anywhere</h1>
+            <p class="sub" style="margin:0 0 20px;">Request a ride, order food, or explore more with Uber.</p>
+            <div class="row gap">
+              <button class="btn primary" onclick="location.href='flows/ride-options.html'">Get a ride</button>
+              <a class="btn" href="flows/index.html">See flows</a>
+            </div>
+          </div>
+          <div class="illustration" ><img src="https://www.uber-assets.com/image/upload/f_auto,q_auto:eco,c_fill,h_896,w_1344/v1712926828/assets/a3/cf8564-e2a6-418c-b9b0-65dd285c100b/original/3-2-ridesharing-new.jpg" />
+           
+    
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="suggestions-title">
+        <div class="container">
+          <h2 id="suggestions-title" style="margin:0 0 12px;">Suggestions for you</h2>
+          <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="service-card transition hover:ring-1 hover:ring-gray-300">
+              <div class="svc-icon">🚗</div>
+              <h3>Ride now</h3>
+              <p>Get a ride to your next destination.</p>
+              <button class="svc-btn" onclick="location.href='flows/ride-options.html'">Request a ride</button>
+            </div>
+            <div class="service-card transition hover:ring-1 hover:ring-gray-300">
+              <div class="svc-icon">🕒</div>
+              <h3>Reserve a ride</h3>
+              <p>Plan ahead with Uber Reserve.</p>
+              <a class="svc-btn" href="https://m.uber.com/reserve/?uclick_id=99c3f690-2801-45c9-a244-34d5c6fc9584&marketing_vistor_id=d9a022ec-759a-4a67-9fd1-90673553784d" target="_blank" rel="noopener noreferrer">Reserve</a>
+            </div>
+            <div class="service-card transition hover:ring-1 hover:ring-gray-300">
+              <div class="svc-icon">⭐</div>
+              <h3>Try Uber One</h3>
+              <p>Unlock savings with a membership.</p>
+              <button class="svc-btn" onclick="location.href='flows/subscription.html'">Explore benefits</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container services-grid grid grid-cols-1 gap-4">
+          <div class="service-card transition hover:ring-1 hover:ring-gray-300">
+            <div class="svc-icon">🚗</div>
+            <h3>Ride</h3>
+            <p>Request a ride to your destination.</p>
+            <button class="svc-btn" onclick="location.href='flows/ride-options.html'">Request a ride</button>
+          </div>
+          <div class="service-card transition hover:ring-1 hover:ring-gray-300">
+            <div class="svc-icon">🍔</div>
+            <h3>Uber Eats</h3>
+            <p>Order from your favorite places.</p>
+            <button class="svc-btn">Order now</button>
+          </div>
+          <div class="service-card transition hover:ring-1 hover:ring-gray-300">
+            <div class="svc-icon">🕒</div>
+            <h3>Reserve</h3>
+            <p>Schedule a ride up to 90 days in advance.</p>
+            <button class="svc-btn" onclick="location.href='flows/ride-options.html'">Schedule</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">© 2025 Uber clone demo</div>
+    </footer>
+</body>
+</html>

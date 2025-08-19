@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uber – Uber One</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="brand" href="../index.html">
+        <div class="mark">U</div>
+        <span>Uber</span>
+      </a>
+      <nav role="navigation" aria-label="Primary" class="root-nav">
+        <a href="ride-options.html">Ride Options</a>
+        <a aria-current="page">Uber One</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="browser-onboarding.html">Web Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" style="padding:10px 0 0;display:flex;justify-content:flex-end;gap:8px;">
+    <a href="subscription.html?mode=accessible" class="btn small">Accessible version</a>
+    <a href="subscription.html?mode=inaccessible" class="btn small">Inaccessible version</a>
+  </div>
+
+  
+
+  <main class="container">
+    <div class="stepper" aria-live="polite">
+      <div class="steps" id="steps" style="display:flex; gap:8px; align-items:center; flex-wrap:nowrap; white-space:nowrap;"></div>
+    </div>
+
+    <section class="panel active" aria-labelledby="Uber One">
+      <div class="cards grid grid-cols-1 gap-4">
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>User Story</h3>
+          <p>As a rider, I want to upgrade to Uber One so that I can save on future rides.</p>
+          <ul class="text-sm">
+            <li>1) Use rides until you hit the paywall.</li>
+            <li>2) Click "See Plans" and review options.</li>
+            <li>3) Choose a plan and continue to payment.</li>
+            <li>4) Try paying with invalid details to see inline feedback, then pay successfully.</li>
+          </ul>
+          <p class="hint">Acceptance: Plan selection is clear; errors and success are announced inline without blocking dialogs.</p>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Rides without Uber One</h3>
+          <p>You have <strong id="quota-left">3</strong> discounted rides left.</p>
+          <button class="btn" data-action="sub.use">Take a Ride</button>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Join Uber One</h3>
+          <div id="paywall" class="paywall hidden">
+            <p>You used all discounted rides. Join Uber One for savings.</p>
+            <button class="btn primary" data-action="sub.showPlans">See Plans</button>
+          </div>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Plans</h3>
+          <div class="a11y-note accessible collapsible" id="a11y-notes" aria-labelledby="a11y-notes-title">
+            <div class="bar"></div>
+            <div>
+              <div class="note-head">
+                <h3 id="a11y-notes-title">Accessibility Notes</h3>
+                <button class="toggle" type="button" aria-controls="a11y-notes-body" aria-expanded="true">Hide</button>
+              </div>
+              <div class="note-body">
+                <div id="a11y-notes-body" class="text-sm"></div>
+              </div>
+            </div>
+          </div>
+          <fieldset id="plans" class="plans hidden">
+            <legend>Choose a plan</legend>
+            <label class="plan"><input type="radio" name="plan" value="monthly" checked /> Uber One Monthly — €5.99/mo</label>
+            <label class="plan"><input type="radio" name="plan" value="annual" /> Uber One Annual — €59.99/yr</label>
+            <button class="btn success" data-action="sub.checkout">Continue to Payment</button>
+          </fieldset>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Payment</h3>
+          <form id="payment-form" class="hidden" onsubmit="return false;" aria-describedby="form-status">
+            <div class="row gap wrap">
+              <div class="relative min-w-[220px]">
+                <input placeholder="Card number" id="card" maxlength="19" class="field peer placeholder-transparent w-full py-2" inputmode="numeric" autocomplete="cc-number" />
+                <label for="card" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Card number</label>
+              </div>
+              <div class="relative min-w-[120px]">
+                <input placeholder="MM/YY" id="expiry" maxlength="5" class="field peer placeholder-transparent w-full py-2" inputmode="numeric" autocomplete="cc-exp" />
+                <label for="expiry" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">MM/YY</label>
+              </div>
+              <div class="relative min-w-[100px]">
+                <input placeholder="CVC" id="cvc" maxlength="4" class="field peer placeholder-transparent w-full py-2" inputmode="numeric" autocomplete="cc-csc" />
+                <label for="cvc" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">CVC</label>
+              </div>
+            </div>
+            <button class="btn primary" data-action="sub.pay">Pay</button>
+          </form>
+          <div id="form-status" aria-live="polite" class="hint" style="margin-top:8px;"></div>
+          <div id="confirm" class="hidden success-box">✅ Payment successful. Uber One activated.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">Built for showcasing subscription/upgrade flow.</div>
+  </footer>
+
+  <script src="subscription.js"></script>
+</body>
+</html>

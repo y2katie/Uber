@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uber – Notifications</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="brand" href="../index.html">
+        <div class="mark">U</div>
+        <span>Uber</span>
+      </a>
+      <nav role="navigation" aria-label="Primary" class="root-nav">
+        <a href="ride-options.html">Ride Options</a>
+        <a href="subscription.html">Uber One</a>
+        <a aria-current="page">Notifications</a>
+        <a href="browser-onboarding.html">Web Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" style="padding:10px 0 0;display:flex;justify-content:flex-end;gap:8px;">
+    <a href="notifications.html?mode=accessible" class="btn small">Accessible version</a>
+    <a href="notifications.html?mode=inaccessible" class="btn small">Inaccessible version</a>
+  </div>
+
+  
+
+  <main class="container">
+    <div class="stepper" aria-live="polite">
+      <div class="steps" id="steps" style="display:flex; gap:8px; align-items:center; flex-wrap:nowrap; white-space:nowrap;"></div>
+    </div>
+
+    <section class="panel active" aria-labelledby="Trip Notifications">
+      <div class="cards grid grid-cols-1 gap-4">
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>User Story</h3>
+          <p>As a rider, I want to receive clear trip updates and be able to resume activity after being idle so I stay informed.</p>
+          <ul class="text-sm">
+            <li>1) Push at least two updates.</li>
+            <li>2) Mark all as read.</li>
+            <li>3) Start idle timer, then resume.</li>
+          </ul>
+          <p class="hint">Acceptance: Each action produces a non-blocking inline announcement and messages remain available.</p>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Trip Updates</h3>
+          <div class="a11y-note accessible collapsible" id="a11y-notes" aria-labelledby="a11y-notes-title">
+            <div class="bar"></div>
+            <div>
+              <div class="note-head">
+                <h3 id="a11y-notes-title">Accessibility Notes</h3>
+                <button class="toggle" type="button" aria-controls="a11y-notes-body" aria-expanded="true">Hide</button>
+              </div>
+              <div class="note-body">
+                <div id="a11y-notes-body" class="text-sm"></div>
+              </div>
+            </div>
+          </div>
+          <ul id="inbox" class="inbox" role="list" aria-label="Trip updates"></ul>
+          <div class="row gap">
+            <button class="btn" data-action="notify.push">Push Update</button>
+            <button class="btn" data-action="notify.readAll">Mark All Read</button>
+          </div>
+          <div id="notify-status" aria-live="polite" class="hint" style="margin-top:8px;"></div>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Re-engagement</h3>
+          <p>Idle timer triggers a banner to plan your next ride.</p>
+          <div id="reengage" class="banner hidden">
+            Plan a ride? Set pickup to get moving.
+            <button class="btn small" data-action="notify.resume">Open Uber</button>
+          </div>
+          <div class="row gap">
+            <button class="btn" data-action="notify.startIdle">Start Idle Timer</button>
+            <button class="btn" data-action="notify.stopIdle">Stop Idle Timer</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">Built for showcasing notification & re-engagement flow.</div>
+  </footer>
+
+  <script src="notifications.js"></script>
+</body>
+</html>

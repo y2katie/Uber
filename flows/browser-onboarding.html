@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uber – Web Onboarding</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="brand" href="../index.html">
+        <div class="mark">U</div>
+        <span>Uber</span>
+      </a>
+      <nav role="navigation" aria-label="Primary" class="root-nav">
+        <a href="ride-options.html">Ride Options</a>
+        <a href="subscription.html">Uber One</a>
+        <a href="notifications.html">Notifications</a>
+        <a aria-current="page">Web Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" style="padding:10px 0 0;display:flex;justify-content:flex-end;gap:8px;">
+    <a href="browser-onboarding.html?mode=accessible" class="btn small">Accessible version</a>
+    <a href="browser-onboarding.html?mode=inaccessible" class="btn small">Inaccessible version</a>
+  </div>
+
+  <main class="container">
+    <section class="panel active" aria-labelledby="Web Onboarding">
+      <div class="cards grid grid-cols-1 gap-4">
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>User Story</h3>
+          <p>As a new web user, I want to sign up or log in, learn the basics with intro screens, and complete my first action so I can start using Uber features.</p>
+          <ul class="text-sm">
+            <li>1) Sign up or log in.</li>
+            <li>2) Browse the intro screens.</li>
+            <li>3) Complete your first action (Create a project or Add a friend).</li>
+          </ul>
+          <p class="hint">Acceptance: Progress is clear, announcements are inline, and keyboard-only users can complete all steps.</p>
+        </article>
+
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Web Onboarding</h3>
+          <div class="a11y-note accessible collapsible" id="a11y-notes" aria-labelledby="a11y-notes-title">
+            <div class="bar"></div>
+            <div>
+              <div class="note-head">
+                <h3 id="a11y-notes-title">Accessibility Notes</h3>
+                <button class="toggle" type="button" aria-controls="a11y-notes-body" aria-expanded="true">Hide</button>
+              </div>
+              <div class="note-body">
+                <div id="a11y-notes-body" class="text-sm"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stepper" aria-live="polite" style="margin-bottom:12px;">
+            <div class="steps" id="steps"></div>
+          </div>
+
+          <div id="view-auth" class="panel active">
+            <h4>1) Sign up or Login</h4>
+            <div class="row gap wrap">
+              <div class="relative min-w-[220px]">
+                <input type="email" id="wb-email" class="field peer placeholder-transparent w-full py-2" placeholder="Email" />
+                <label for="wb-email" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Email</label>
+              </div>
+              <div class="relative min-w-[200px]">
+                <input type="password" id="wb-pass" class="field peer placeholder-transparent w-full py-2" placeholder="Password" />
+                <label for="wb-pass" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Password</label>
+              </div>
+            </div>
+            <div class="row gap" style="margin-top:8px;">
+              <button class="btn" data-action="wb.signup">Sign up</button>
+              <button class="btn" data-action="wb.login">Login</button>
+            </div>
+            <div id="wb-auth-status" class="hint" aria-live="polite" style="margin-top:8px;"></div>
+          </div>
+
+          <div id="view-intro" class="panel" aria-hidden="true">
+            <h4>2) Intro screens</h4>
+            <div class="carousel" id="wb-carousel">
+              <div class="slide active">Welcome to Uber on the web!</div>
+              <div class="slide">Track rides and manage your account.</div>
+              <div class="slide">Invite friends and earn rewards.</div>
+            </div>
+            <div class="row gap" style="margin-top:8px;">
+              <button class="btn" data-action="wb.prevSlide">Prev</button>
+              <button class="btn" data-action="wb.nextSlide">Next</button>
+              <button class="btn success" data-action="wb.finishIntro">Finish Intro</button>
+            </div>
+            <div id="wb-intro-status" class="hint" aria-live="polite" style="margin-top:8px;"></div>
+          </div>
+
+          <div id="view-first" class="panel" aria-hidden="true">
+            <h4>3) First action</h4>
+            <p class="muted">Pick one to complete your onboarding:</p>
+            <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+              <div class="tile" role="button" tabindex="0" data-action="wb.createProject">
+                <div class="hdr"><div class="type"><span class="car">📁</span><span class="name">Create a Project</span></div></div>
+                <div class="meta"><span class="badge">New</span><span class="dot">•</span><span>Organize your tasks</span></div>
+              </div>
+              <div class="tile" role="button" tabindex="0" data-action="wb.addFriend">
+                <div class="hdr"><div class="type"><span class="car">👤</span><span class="name">Add a Friend</span></div></div>
+                <div class="meta"><span class="badge">Social</span><span class="dot">•</span><span>Invite to join trips</span></div>
+              </div>
+            </div>
+            <div id="wb-first-status" class="hint" aria-live="polite" style="margin-top:8px;"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">Built for showcasing web onboarding flow.</div>
+  </footer>
+
+  <script src="browser-onboarding.js"></script>
+</body>
+</html>

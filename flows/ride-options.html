@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Uber – Ride Options</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a class="brand" href="../index.html">
+        <div class="mark">U</div>
+        <span>Uber</span>
+      </a>
+      <nav role="navigation" aria-label="Primary" class="root-nav">
+        <a href="ride-options.html" aria-current="page">Ride Options</a>
+        <a href="subscription.html">Uber One</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="browser-onboarding.html">Web Onboarding</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" style="padding:10px 0 0;display:flex;justify-content:flex-end;gap:8px;">
+    <a href="ride-options.html?mode=accessible" class="btn small">Accessible version</a>
+    <a href="ride-options.html?mode=inaccessible" class="btn small">Inaccessible version</a>
+  </div>
+
+  
+
+  <main class="container">
+    <div class="stepper" aria-live="polite">
+      <div class="steps" id="steps" style="display:flex; gap:8px; align-items:center; flex-wrap:nowrap; white-space:nowrap;"></div>
+    </div>
+
+    <section class="panel active" aria-labelledby="Ride Options">
+      <div class="cards grid grid-cols-1 gap-4">
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>User Story</h3>
+          <p>As a rider, I want to discover nearby ride options, filter and refine them, and select a ride so I can travel.</p>
+          <ul class="text-sm">
+            <li>1) Click "See Nearby Rides".</li>
+            <li>2) Apply a type and seats filter.</li>
+            <li>3) Refine by max price or keyword.</li>
+            <li>4) Select a ride.</li>
+          </ul>
+          <p class="hint">Acceptance: Selection is clearly indicated and announced; keyboard-only users can perform all steps.</p>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Explore Ride Options</h3>
+          <div class="a11y-note accessible collapsible" id="a11y-notes" aria-labelledby="a11y-notes-title">
+            <div class="bar"></div>
+            <div>
+              <div class="note-head">
+                <h3 id="a11y-notes-title">Accessibility Notes</h3>
+                <button class="toggle" type="button" aria-controls="a11y-notes-body" aria-expanded="true">Hide</button>
+              </div>
+              <div class="note-body">
+                <div id="a11y-notes-body" class="text-sm"></div>
+              </div>
+            </div>
+          </div>
+          <ul id="gallery" class="grid" role="listbox" aria-label="Ride options"></ul>
+          <button class="btn" data-action="search.load">See Nearby Rides</button>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Filters</h3>
+          <div class="row gap wrap">
+            <select id="filter-type" class="min-w-[160px] py-2 px-3 rounded-xl border border-gray-200">
+              <option value="all">All</option>
+              <option value="uberx">UberX</option>
+              <option value="comfort">Comfort</option>
+              <option value="black">Black</option>
+            </select>
+            <select id="filter-tag" class="min-w-[160px] py-2 px-3 rounded-xl border border-gray-200">
+              <option value="any">Any seats</option>
+              <option value="2">2 seats</option>
+              <option value="4">4 seats</option>
+              <option value="6">6 seats</option>
+            </select>
+            <button class="btn" data-action="search.apply">Apply Filters</button>
+          </div>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Refine</h3>
+          <div class="relative">
+            <input id="search-input" placeholder="Max price (€) or keyword…" class="field peer placeholder-transparent w-full py-2" />
+            <label for="search-input" class="absolute left-3 top-2 text-gray-500 transition-all peer-placeholder-shown:top-2 peer-placeholder-shown:text-gray-400 peer-focus:-top-3 peer-focus:text-xs peer-focus:text-gray-700 bg-white px-1 rounded">Max price (€) or keyword…</label>
+          </div>
+          <button class="btn" data-action="search.refine">Refine</button>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Selected Ride</h3>
+          <div id="selected" class="selected" aria-live="polite">No selection</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">Built for showcasing ride discovery flow.</div>
+  </footer>
+
+  <script src="ride-options.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Flows Showcase</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <header class="app-header" style="background-color:#000;color:#fff;">
+    <div class="container" style="padding:10px 0; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+      <div class="brand" style="display:flex;align-items:center;gap:10px;">
+        <div class="mark" style="width:28px;height:28px;background:#fff;color:#000;border-radius:6px;display:grid;place-items:center;font-weight:700;">U</div>
+        <span style="font-weight:700;">Uber</span>
+      </div>
+      <nav role="navigation" aria-label="Primary" class="root-nav" style="display:flex;gap:8px;">
+        <a href="ride-options.html">Ride Options</a>
+        <a href="subscription.html">Uber One</a>
+        <a href="notifications.html">Notifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="cards grid grid-cols-1 gap-4">
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Onboarding</h3>
+          <p class="muted">Sleek, dedicated flow for first-time setup.</p>
+          <a class="btn primary" href="onboarding.html">Open Onboarding</a>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Ride Options</h3>
+          <p class="muted">Explore, filter, refine, and select ride types.</p>
+          <a class="btn" href="ride-options.html">Open Ride Options</a>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Uber One</h3>
+          <p class="muted">Subscription paywall → plans → payment → confirm.</p>
+          <a class="btn" href="subscription.html">Open Uber One</a>
+        </article>
+        <article class="card transition hover:ring-1 hover:ring-gray-300">
+          <h3>Notifications</h3>
+          <p class="muted">Trip updates and re‑engagement banner after idle.</p>
+          <a class="btn" href="notifications.html">Open Notifications</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">Built for showcasing common product flows.</div>
+  </footer>
+
+  
+</body>
+</html>
